@@ -1,0 +1,28 @@
+# Sign Language Detection System Details
+
+## 1. Dataset Description
+The dataset consists of images representing five sign language words:
+- **Hello**
+- **Thank You**
+- **Yes**
+- **No**
+- **I Love You**
+
+Each word has a dedicated folder containing multiple images captured from different angles and lighting conditions to ensure robustness in recognition.
+
+## 2. Methodology Used
+The system employs a machine learning approach using the k-Nearest Neighbors (k-NN) algorithm for gesture recognition. The methodology includes:
+- Capturing images of sign language gestures.
+- Preprocessing the images (resizing and flattening).
+- Training a k-NN model on the processed images.
+
+## 3. Model Training and Testing
+- The model is trained using the `train_model.py` script, which loads the dataset, preprocesses the images, and fits the k-NN model.
+- The dataset is split into training and testing sets to evaluate the model's performance.
+- The accuracy of the model is reported after testing.
+
+## 4. Execution of the Model and Result Analysis
+- The real-time detection is performed using the `real_time_detection.py` script, which accesses the camera and recognizes gestures in real-time.
+- The recognized sign is displayed on the screen, allowing for immediate feedback on the model's performance.
+
+This document provides a comprehensive overview of the sign language detection system, its components, and functionality.
