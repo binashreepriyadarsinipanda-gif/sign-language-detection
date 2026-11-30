@@ -1,0 +1,89 @@
+# Sign Language Detection System
+
+## Requirements
+
+- Windows 10 or 11
+- Python 3.10 or 3.11
+- A webcam
+- Internet access for package installation
+
+## 1. Open the Project Directory
+
+Open PowerShell or Command Prompt in the project folder:
+
+```powershell
+cd "c:\Users\KIIT0001\OneDrive\Desktop\DESKTOP1\sign_detection_updated_code\sign_language_detection"
+```
+
+Confirm that `real_time_detection.py` and `sign_language_model2.pkl` are in the current directory.
+
+## 2. Create a Virtual Environment
+
+Create and activate a virtual environment:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, enable virtual-environment activation for the current PowerShell session:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+Alternatively, open Command Prompt and activate it with:
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+## 3. Install Dependencies
+
+Upgrade pip and install the project requirements:
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The required packages are:
+
+- `opencv-python`
+- `scikit-learn`
+- `joblib`
+
+## 4. Run Real-Time Detection
+
+Make sure the virtual environment is activated, then run:
+
+```powershell
+python real_time_detection.py
+```
+
+A window titled **Real-time Sign Language Detection** will open and display the model's prediction.
+
+Press `q` while the camera window is active to stop detection.
+
+## 5. Model Training
+
+Training is not required for normal use because `sign_language_model2.pkl` is already included.
+
+The existing `train_model.py` is separate from the current real-time detection setup: it produces `sign_language_model.keras`, while `real_time_detection.py` loads `sign_language_model2.pkl`. If retraining, update the training script and the model-loading code together so they remain compatible.
+
+If using a compatible retrained `.pkl` model, run:
+
+```powershell
+python train_model.py
+```
+
+Only do this after updating `train_model.py` to save the model with `joblib` and to use the dataset path for this device.
+
+## Troubleshooting
+
+- **Camera unavailable:** Close other applications using the webcam, verify camera privacy permissions, and check that camera index `0` is available.
+- **Model not found:** Run the command from the project directory containing `sign_language_model2.pkl`, or provide the full model path in `real_time_detection.py`.
+- **Module not found:** Activate `.venv`, then install dependencies with `python -m pip install -r requirements.txt`.
+- **`python` is not recognized:** Try `py real_time_detection.py` instead.
+- **Blackbox AI is not required:** It is optional and not needed to run this Python application.
