@@ -9,10 +9,10 @@
 
 ## 1. Open the Project Directory
 
-Open PowerShell or Command Prompt in the project folder:
+Open PowerShell or Command Prompt in the project folder. Confirm the application and model files are present:
 
 ```powershell
-cd "c:\Users\KIIT0001\OneDrive\Desktop\DESKTOP1\sign_detection_updated_code\sign_language_detection"
+Get-ChildItem real_time_detection.py, sign_language_model2.pkl
 ```
 
 Confirm that `real_time_detection.py` and `sign_language_model2.pkl` are in the current directory.
